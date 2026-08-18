@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     default: 'Corey DeLoach - Software Engineer',
   },
   description:
-    'I’m Corey DeLoach — a full-stack software engineer and people person in Birmingham, Alabama. I build enterprise CRM software, ship SaaS products like MAYA and Outrly, and spend my off-hours on chess, pickleball, DIY projects, and travel with my family.',
+    'I’m Corey DeLoach, a full-stack software engineer in Birmingham, Alabama. I build enterprise CRM software, ship SaaS products like MAYA and Outrly, and spend my off-hours on chess, pickleball, DIY projects, and travel with my family.',
 }
 
 export default function RootLayout({

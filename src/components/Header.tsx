@@ -15,9 +15,9 @@ import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
 const AVATAR = {
-  src: '/corey-headshot.jpeg',
-  width: 512,
-  height: 512,
+  src: '/corey-studio-headshot.png',
+  width: 1122,
+  height: 1402,
 } as const
 
 function CloseIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -239,7 +239,7 @@ function Avatar({
         height={AVATAR.height}
         sizes={large ? '4rem' : '2.25rem'}
         className={clsx(
-          'rounded-full bg-zinc-100 object-cover dark:bg-zinc-800',
+          'rounded-full bg-zinc-100 object-cover object-top dark:bg-zinc-800',
           large ? 'h-16 w-16' : 'h-9 w-9',
         )}
         priority

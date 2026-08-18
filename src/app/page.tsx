@@ -19,6 +19,62 @@ const PHOTOS = [
   { src: '/photos/image-5.jpg', width: 720, height: 800 },
 ] as const
 
+interface SkillGroup {
+  name: string
+  items: Array<string>
+}
+
+const SKILL_GROUPS: Array<SkillGroup> = [
+  {
+    name: 'Languages',
+    items: ['C#', 'TypeScript', 'JavaScript', 'PHP', 'SQL', 'HTML', 'CSS'],
+  },
+  {
+    name: 'Frameworks & libraries',
+    items: [
+      'ASP.NET',
+      'React',
+      'Next.js',
+      'Node.js',
+      'Tailwind CSS',
+      'TanStack Query',
+      'AG Grid',
+      'Entity Framework',
+    ],
+  },
+  {
+    name: 'Cloud & infrastructure',
+    items: [
+      'AWS Cognito',
+      'RDS',
+      'S3',
+      'CloudFront',
+      'ECS',
+      'Lambda',
+      'Secrets Manager',
+      'Supabase',
+      'Vercel',
+    ],
+  },
+  {
+    name: 'Databases',
+    items: ['PostgreSQL', 'SQL Server', 'PostGIS'],
+  },
+  {
+    name: 'Tools & practices',
+    items: [
+      'Git',
+      'CI/CD',
+      'Agile/Scrum',
+      'pnpm monorepos',
+      'SendGrid',
+      'Google Ads',
+      'Ahrefs',
+      'GTM',
+    ],
+  },
+]
+
 const GITHUB_URL = 'https://github.com/coreydeloach'
 const LINKEDIN_URL = 'https://www.linkedin.com/in/coreydeloach'
 
@@ -165,6 +221,17 @@ function Resume() {
           <Role key={roleIndex} role={role} />
         ))}
       </ol>
+      <p className="mt-6 border-t border-zinc-100 pt-6 text-xs text-zinc-500 dark:border-zinc-700/40 dark:text-zinc-400">
+        Before software: eight years as a sales engineer and lab technician in
+        water treatment and specialty chemicals, 2013&ndash;2021.{' '}
+        <Link
+          href="/about"
+          className="font-medium text-zinc-600 transition hover:text-teal-500 dark:text-zinc-300 dark:hover:text-teal-400"
+        >
+          More on that
+        </Link>
+        .
+      </p>
       <Button
         href="/Corey_DeLoach_Resume.docx"
         variant="secondary"
@@ -173,6 +240,59 @@ function Resume() {
         Download résumé
         <ArrowDownIcon className="h-4 w-4 stroke-zinc-400 transition group-active:stroke-zinc-600 dark:group-hover:stroke-zinc-50 dark:group-active:stroke-zinc-50" />
       </Button>
+    </div>
+  )
+}
+
+function CodeBracketIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path
+        d="M2.75 8.75a3 3 0 0 1 3-3h12.5a3 3 0 0 1 3 3v6.5a3 3 0 0 1-3 3H5.75a3 3 0 0 1-3-3v-6.5Z"
+        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
+      />
+      <path
+        d="m9.25 9.75-2.5 2.25 2.5 2.25m5.5-4.5 2.5 2.25-2.5 2.25"
+        className="stroke-zinc-400 dark:stroke-zinc-500"
+      />
+    </svg>
+  )
+}
+
+function Toolkit() {
+  return (
+    <div className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40">
+      <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+        <CodeBracketIcon className="h-6 w-6 flex-none" />
+        <span className="ml-3">Toolkit</span>
+      </h2>
+      <dl className="mt-6 grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+        {SKILL_GROUPS.map((group) => (
+          <div key={group.name}>
+            <dt className="text-xs font-medium tracking-wide text-zinc-400 uppercase dark:text-zinc-500">
+              {group.name}
+            </dt>
+            <dd className="mt-3 flex flex-wrap gap-1.5">
+              {group.items.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-md bg-zinc-100 px-2 py-1 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                >
+                  {item}
+                </span>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
   )
 }
@@ -255,16 +375,16 @@ export default function Home() {
       <Container className="mt-9">
         <div className="max-w-2xl">
           <h1 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
-            Engineer, builder, and people person from Birmingham, Alabama.
+            Software engineer in Birmingham, Alabama.
           </h1>
           <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
-            I’m Corey — a full-stack software engineer who came to code by way of
-            science, sales, and a stubborn love of building things. By day I
-            build a multi-tenant CRM for financial institutions at Main Street
-            Inc. Nights and weekends I ship my own products, MAYA and Outrly, and
-            help local businesses grow online. The rest of the time you’ll find me
-            over a chessboard, on a pickleball or basketball court, elbow-deep in
-            a DIY project, or somewhere across the world with my family.
+            I’m Corey. I came to code by way of science and sales, and I’ve been
+            building things ever since. By day I build a multi-tenant CRM for
+            financial institutions at Main Street Inc. Nights and weekends I ship
+            my own products, MAYA and Outrly, and help local businesses grow
+            online. The rest of the time you’ll find me over a chessboard, on a
+            pickleball or basketball court, elbow-deep in a DIY project, or
+            somewhere across the world with my family.
           </p>
           <div className="mt-6 flex gap-6">
             <SocialLink
@@ -289,6 +409,11 @@ export default function Home() {
           <div className="space-y-10 lg:pl-16 xl:pl-24">
             <Resume />
           </div>
+        </div>
+      </Container>
+      <Container className="mt-16 md:mt-20">
+        <div className="mx-auto max-w-xl lg:max-w-none">
+          <Toolkit />
         </div>
       </Container>
     </>
